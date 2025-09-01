@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "498187286263",
+    "project_id": "fir-angular-crud-df150",
+    "storage_bucket": "fir-angular-crud-df150.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:498187286263:android:07f7c256e6cfbe0437c5f2",
+        "android_client_info": {
+          "package_name": "com.example.loginregsiter"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "498187286263-15sjcc3ge292bvc9qaln4qbuiajh9bk0.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCRABH3MGSIyrIDQ2wYD0abc6kJwsr_IE0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "498187286263-15sjcc3ge292bvc9qaln4qbuiajh9bk0.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,9 +1,21 @@
 import 'dart:ui';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
+
+// ...
+
+
 //  Fonction principale obligatoire
-void main() {
+void  main() async{
+  WidgetsFlutterBinding.ensureInitialized();
+    await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+);
   runApp(const MyApp());
+ 
 }
 
 class MyApp extends StatelessWidget {
@@ -33,6 +45,12 @@ class LoginPageUI extends StatefulWidget {
 class _LoginPageUIState extends State<LoginPageUI>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
+  FirebaseAuth auth = FirebaseAuth.instance;
+  // Controllers pour les champs de texte
+  final TextEditingController email = TextEditingController(); 
+  final TextEditingController password = TextEditingController();
+  String emailvalue = "";
+  String passwordvalue = "";
 
   @override
   void initState() {
@@ -132,8 +150,9 @@ class _LoginPageUIState extends State<LoginPageUI>
             SizedBox(height: 20),
             TextField(
               style: TextStyle(color: Colors.white),
+              controller: email,
               decoration: InputDecoration(
-                hintText: 'Nom Complet',
+                hintText: 'Email',
                 hintStyle: TextStyle(color: Colors.white70),
                 enabledBorder: UnderlineInputBorder(
                   borderSide: BorderSide(color: Colors.white),
@@ -147,6 +166,8 @@ class _LoginPageUIState extends State<LoginPageUI>
             TextField(
               obscureText: true,
               style: TextStyle(color: Colors.white),
+              keyboardType: TextInputType.visiblePassword,
+              controller: password ,
               decoration: InputDecoration(
                 hintText: 'Password',
                 hintStyle: TextStyle(color: Colors.white70),
@@ -171,7 +192,14 @@ class _LoginPageUIState extends State<LoginPageUI>
               ],
             ),
             SizedBox(height: 20),
-            _buildGradientButton('Login'),
+            _buildGradientButton('Login',() async{
+              auth.signInWithEmailAndPassword(email: email.text, password: password.text).then((value){
+                print("Connecté");
+              }).onError((error, stackTrace){
+                print("Erreur ${error.toString()}");
+              });
+              
+            }),
           ],
         ),
       ),
@@ -201,6 +229,7 @@ class _LoginPageUIState extends State<LoginPageUI>
             SizedBox(height: 10),
             TextField(
               style: TextStyle(color: Colors.white),
+              controller: email,
               decoration: InputDecoration(
                 hintText: 'Email',
                 hintStyle: TextStyle(color: Colors.white70),
@@ -216,6 +245,7 @@ class _LoginPageUIState extends State<LoginPageUI>
             TextField(
               obscureText: true,
               style: TextStyle(color: Colors.white),
+              controller: password,
               decoration: InputDecoration(
                 hintText: 'Password',
                 hintStyle: TextStyle(color: Colors.white70),
@@ -228,7 +258,17 @@ class _LoginPageUIState extends State<LoginPageUI>
               ),
             ),
             SizedBox(height: 20),
-            _buildGradientButton('Register'),
+            _buildGradientButton('Register',() async {
+              setState(() {
+                emailvalue =email.text;
+                passwordvalue = password.text;
+              });
+              auth.createUserWithEmailAndPassword(email: emailvalue, password: passwordvalue).then((value){
+                print("Compte créé");
+              }).onError((error, stackTrace){
+                print("Erreur ${error.toString()}");
+              });
+            }),
           ],
         ),
       ),
@@ -236,21 +276,24 @@ class _LoginPageUIState extends State<LoginPageUI>
   }
 
   // --- BOUTON GRADIENT ---
-  _buildGradientButton(String text) {
-    return Container(
-      width: double.infinity,
-      height: 50,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(25),
-        gradient: LinearGradient(colors: [Colors.red, Colors.orange]),
-      ),
-      child: Center(
-        child: Text(
-          text,
-          style: TextStyle(
-            color: Colors.white,
-            fontSize: 16,
-            fontWeight: FontWeight.bold,
+  _buildGradientButton(String text, VoidCallback onPressed) {
+    return GestureDetector(
+      onTap: onPressed,
+      child: Container(
+        width: double.infinity,
+        height: 50,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(25),
+          gradient: LinearGradient(colors: [Colors.red, Colors.orange]),
+        ),
+        child: Center(
+          child: Text(
+            text,
+            style: TextStyle(
+              color: Colors.white,
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+            ),
           ),
         ),
       ),
